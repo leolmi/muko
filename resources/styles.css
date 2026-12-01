@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px system-ui, sans-serif; background: #eef0f3; color: #222; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #d5d9e0; }
+h1 { font-size: 18px; margin: 0 12px 0 0; }
+h2 { font-size: 13px; margin: 14px 0 6px; color: #555; text-transform: uppercase; }
+.spacer { flex: 1; }
+.title { width: 260px; font-weight: 600; }
+
+/* header scuro: elementi senza bordo, campi di testo poco più chiari dello sfondo */
+header { background: #2b3038; border-bottom: none; color: #e6e8eb; }
+header .btn, header select, header input { border: none; }
+header .btn { background: transparent; color: #d5d9df; }
+header .btn:hover:not(:disabled) { background: #3a404a; }
+header .btn.primary { background: #2563eb; color: #fff; }
+header .btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+header select, header input { background: #3a404a; color: #e6e8eb; outline: none; }
+header input::placeholder { color: #9aa1ab; }
+header select:focus, header input:focus { background: #444b56; }
+header option { background: #2b3038; }
+.btn { display: inline-block; padding: 6px 12px; border: 1px solid #c3c8d0; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+.btn:hover { background: #f3f5f8; }
+.btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.btn.primary:hover { background: #1d4ed8; }
+.btn:disabled { opacity: .5; cursor: default; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; color: #444; }
+.icon-btn.primary { color: #fff; }
+/* SVG Material Symbols (filled) usati come maschera: l'icona prende il colore del testo */
+.icon { display: inline-block; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+select, input { font: inherit; padding: 5px; border: 1px solid #c3c8d0; border-radius: 6px; }
+
+main { flex: 1; overflow: auto; padding: 16px; }
+main.over { outline: 3px dashed #2563eb; outline-offset: -8px; }
+.empty { text-align: center; color: #888; margin-top: 20vh; font-size: 16px; }
+#pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.page { background: #fff; border-radius: 8px; padding: 8px; box-shadow: 0 1px 3px #0002; cursor: grab; display: flex; flex-direction: column; gap: 6px; }
+.page.dragging { opacity: .4; }
+.page.target { outline: 2px solid #2563eb; }
+.page .thumb { height: 200px; display: flex; align-items: center; justify-content: center; background: #f6f7f9; border-radius: 4px; cursor: pointer; }
+.page img { max-width: 100%; max-height: 200px; box-shadow: 0 0 2px #0004; }
+.page .bar { display: flex; align-items: center; gap: 4px; }
+.page .bar .n { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page .bar button { border: none; background: none; cursor: pointer; padding: 3px; border-radius: 4px; color: #555; display: inline-flex; }
+.page .bar .icon { width: 19px; height: 19px; }
+.page .bar button:hover { background: #eef0f3; }
+
+#busy { position: fixed; inset: 0; background: #0005; display: flex; align-items: center; justify-content: center; z-index: 10; }
+#busy[hidden] { display: none; }
+#busy span { background: #fff; padding: 14px 22px; border-radius: 8px; }
+
+dialog { width: 94vw; height: 92vh; max-width: none; max-height: none; padding: 0; border: none; border-radius: 10px; }
+dialog::backdrop { background: #0007; }
+/* impostazioni e aggiornamenti */
+dialog.small { width: 520px; max-width: 94vw; height: fit-content; max-height: 90vh; }
+dialog.small form { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+dialog.small h2 { margin: 0; font-size: 18px; color: inherit; text-transform: none; }
+dialog.small p { margin: 0; }
+dialog.small .row { display: flex; align-items: center; gap: 8px; }
+dialog.small .grow { flex: 1; }
+dialog.small .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+#update-notes { max-height: 240px; overflow: auto; margin: 0; padding: 8px 12px; border: 1px solid #d5d9df; border-radius: 6px; white-space: pre-wrap; font: inherit; }
+#update-notes:empty, .update-blocker:empty { display: none; }
+.update-blocker { color: #b45309; }
+.ed-body { display: flex; height: 100%; }
+.ed-canvas { flex: 1; background: #2b2f36; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#ed-canvas { touch-action: none; cursor: crosshair; }
+aside { width: 250px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+aside .row { display: flex; gap: 6px; }
+aside .row .btn { flex: 1; }
+.hint { margin: 0; color: #777; font-size: 12px; }
+aside { width: 290px; overflow-y: auto; }
+aside .row select { flex: 1; }
+aside .row .btn.grow0 { flex: 0 0 auto; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+/* sequenza dei passi di miglioramento */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.step { background: #f3f5f8; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; }
+.step.dragging { opacity: .4; }
+.step.off .name, .step.off output { color: #aaa; }
+.step.off input[type=range] { opacity: .4; }
+.step-head { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.step-head label { flex: 1; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.step-head output { color: #555; font-variant-numeric: tabular-nums; min-width: 32px; text-align: right; }
+.step .handle { width: 16px; height: 16px; color: #999; cursor: grab; }
+.step .del { border: none; background: none; cursor: pointer; padding: 2px; border-radius: 4px; color: #777; display: inline-flex; }
+.step .del:hover { background: #e3e6ea; }
+.step .del .icon { width: 17px; height: 17px; }
+.step input[type=range] { width: 100%; margin: 0; }
+#ed-preview { max-width: 100%; max-height: 260px; align-self: center; box-shadow: 0 0 3px #0005; }

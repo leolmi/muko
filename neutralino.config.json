@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "it.leo.muko",
+  "version": "0.1.0",
+  "defaultMode": "window",
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "none",
+  "logging": {
+    "enabled": false,
+    "writeToLogFile": false
+  },
+  "nativeAllowList": [
+    "app.*",
+    "os.showOpenDialog",
+    "os.showSaveDialog",
+    "filesystem.readFile",
+    "filesystem.readBinaryFile",
+    "filesystem.writeFile",
+    "filesystem.writeBinaryFile",
+    "filesystem.createDirectory",
+    "filesystem.readDirectory",
+    "filesystem.remove",
+    "filesystem.getAbsolutePath",
+    "os.showMessageBox",
+    "os.open",
+    "os.getPath",
+    "os.execCommand",
+    "window.setTitle"
+  ],
+  "modes": {
+    "window": {
+      "title": "muko",
+      "width": 1200,
+      "height": 800,
+      "minWidth": 800,
+      "minHeight": 500,
+      "enableInspector": false,
+      "exitProcessOnClose": true,
+      "center": true,
+      "injectGlobals": true
+    }
+  },
+  "cli": {
+    "binaryName": "muko",
+    "resourcesPath": "/resources/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/resources/js/neutralino.js",
+    "binaryVersion": "6.10.0",
+    "clientVersion": "6.10.0"
+  },
+  "applicationName": "muko",
+  "description": "Unisce PDF, immagini, testo e Markdown in un unico PDF"
+}

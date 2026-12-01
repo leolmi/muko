@@ -1,0 +1,4 @@
+dev: npm run dev
+build: npm run build
+package: npm run package
+release: npm run release

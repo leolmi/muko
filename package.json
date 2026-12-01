@@ -1,0 +1,31 @@
+{
+  "name": "muko",
+  "version": "0.1.0",
+  "description": "Crea un unico PDF da più fonti (PDF, immagini, testo e Markdown)",
+  "type": "module",
+  "bin": {
+    "muko": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "postinstall": "neu update && node scripts/vendor.js",
+    "setup": "neu update && node scripts/vendor.js",
+    "vendor": "node scripts/vendor.js",
+    "dev": "neu run",
+    "dev:web": "node scripts/serve.js",
+    "build": "neu build --embed-resources --clean",
+    "package": "npm run build && node scripts/package.js",
+    "release": "node scripts/release.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0"
+  }
+}

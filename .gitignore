@@ -1,0 +1,13 @@
+.idea/
+node_modules/
+*.log
+bin/
+dist/
+.tmp/
+resources/js/neutralino.js
+resources/js/lib/
+neutralinojs.log
+.storage/
+release/
+resources/js/neutralino.d.ts
+tmp/

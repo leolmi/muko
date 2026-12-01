@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>muko</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>muko</h1>
+    <input id="title" class="title" placeholder="Titolo del documento" />
+    <button id="new" class="btn icon-btn" title="Nuovo progetto"><span class="icon" style="--icon: url(icons/note_add.svg)"></span></button>
+    <button id="add" class="btn icon-btn" title="Aggiungi immagini, PDF, testo o Markdown"><span class="icon" style="--icon: url(icons/add_photo_alternate.svg)"></span></button>
+    <button id="open" class="btn icon-btn" title="Apri progetto"><span class="icon" style="--icon: url(icons/folder_open.svg)"></span></button>
+    <button id="save" class="btn icon-btn" title="Salva progetto"><span class="icon" style="--icon: url(icons/save.svg)"></span></button>
+    <input id="file-input" type="file" accept="image/*,.pdf,application/pdf,.md,.markdown,.txt,text/plain,text/markdown" multiple hidden />
+    <input id="project-input" type="file" accept=".json,application/json" hidden />
+    <span class="spacer"></span>
+    <label>Pagina
+      <select id="format">
+        <option value="a4">A4</option>
+        <option value="image">Larghezza A4, altezza libera</option>
+      </select>
+    </label>
+    <button id="download" class="btn icon-btn primary" title="Scarica PDF" disabled><span class="icon" style="--icon: url(icons/picture_as_pdf.svg)"></span></button>
+    <button id="settings-btn" class="btn icon-btn" title="Impostazioni e aggiornamenti" hidden><span class="icon" style="--icon: url(icons/settings.svg)"></span></button>
+  </header>
+
+  <main id="drop">
+    <p id="empty" class="empty">Trascina qui immagini, PDF, file di testo o Markdown (anche cartelle), o usa il pulsante di aggiunta.</p>
+    <ol id="pages"></ol>
+  </main>
+
+  <div id="busy" hidden><span id="busy-text">Elaborazione…</span></div>
+
+  <dialog id="editor">
+    <div class="ed-body">
+      <div class="ed-canvas"><canvas id="ed-canvas"></canvas></div>
+      <aside>
+        <h2>Ritaglio</h2>
+        <p class="hint">Trascina i 4 angoli sul bordo del foglio.</p>
+        <div class="row">
+          <button id="ed-auto" class="btn icon-btn" title="Rileva il foglio automaticamente"><span class="icon" style="--icon: url(icons/document_scanner.svg)"></span></button>
+          <button id="ed-full" class="btn icon-btn" title="Immagine intera"><span class="icon" style="--icon: url(icons/crop_free.svg)"></span></button>
+        </div>
+        <h2>Rotazione</h2>
+        <div class="row">
+          <button id="ed-rot-l" class="btn icon-btn" title="Ruota a sinistra"><span class="icon" style="--icon: url(icons/rotate_left.svg)"></span></button>
+          <button id="ed-rot-r" class="btn icon-btn" title="Ruota a destra"><span class="icon" style="--icon: url(icons/rotate_right.svg)"></span></button>
+        </div>
+        <h2>Miglioramento</h2>
+        <p id="ed-paper" class="hint"></p>
+        <ol id="ed-steps" class="steps"></ol>
+        <p id="ed-steps-empty" class="hint">Nessun passo: immagine originale.</p>
+        <div class="row">
+          <select id="ed-add-step" title="Aggiungi un passo in fondo alla sequenza">
+            <option value="">Aggiungi passo…</option>
+          </select>
+          <button id="ed-reset" class="btn icon-btn grow0" title="Sequenza predefinita"><span class="icon" style="--icon: url(icons/restart_alt.svg)"></span></button>
+        </div>
+        <h2>Anteprima</h2>
+        <canvas id="ed-preview"></canvas>
+        <span class="spacer"></span>
+        <label class="check"><input id="ed-all" type="checkbox" /> Applica la sequenza a tutte le pagine</label>
+        <div class="row">
+          <button id="ed-cancel" class="btn icon-btn" title="Annulla"><span class="icon" style="--icon: url(icons/close.svg)"></span></button>
+          <button id="ed-ok" class="btn icon-btn primary" title="Applica"><span class="icon" style="--icon: url(icons/check.svg)"></span></button>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="settings" class="small">
+    <form method="dialog">
+      <h2>Impostazioni</h2>
+      <label class="check"><input type="checkbox" id="setting-check-updates" /> Controlla gli aggiornamenti all'avvio</label>
+      <div class="row">
+        <span class="grow">Versione <span id="app-version"></span></span>
+        <button type="button" id="btn-check-updates" class="btn">Verifica ora</button>
+      </div>
+      <div class="actions"><button class="btn">Chiudi</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="update" class="small">
+    <form method="dialog">
+      <h2>Nuova versione di muko</h2>
+      <p id="update-text"></p>
+      <pre id="update-notes"></pre>
+      <p id="update-blocker" class="update-blocker"></p>
+      <div class="actions">
+        <button value="skip" class="btn">Salta questa versione</button>
+        <button value="page" class="btn">Apri la pagina</button>
+        <button value="later" class="btn">Più tardi</button>
+        <button value="install" class="btn primary" id="btn-install-update">Installa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
