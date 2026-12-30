@@ -32,6 +32,9 @@ function appDir() {
   return appDirPromise;
 }
 
+// Percorso dell'exe in uso: registrato nelle impostazioni, dove lo legge sila per aprire muko con le scansioni
+export const exePath = async () => `${await appDir()}\\${exeName().replace(/(\.exe)?$/i, '.exe')}`;
+
 const exeName = () => (NL_ARGS[0] || 'muko.exe').split(/[\\/]/).pop();
 
 // Ultima release con un pacchetto di aggiornamento, null se non c'è; eccezione se GitHub non risponde.

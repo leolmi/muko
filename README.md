@@ -9,7 +9,9 @@ node src/cli.js -o unito.pdf documento.pdf foto.jpg note.md cartella/
 
 ## App (Neutralino.js)
 
-Carichi immagini, PDF, file di testo o Markdown: l'app ritaglia, raddrizza (prospettiva) e migliora le foto; i PDF entrano pagina per pagina (riordinabili, ruotabili, eliminabili), testo e Markdown sono impaginati in A4 con testo vettoriale. Puoi riordinare tutto (trascinamento) e scaricare un unico PDF.
+Carichi immagini, PDF, file di testo o Markdown: l'app ritaglia, raddrizza (prospettiva) e migliora le foto; i PDF entrano pagina per pagina (riordinabili, ruotabili, eliminabili), testo e Markdown sono impaginati in A4 con testo vettoriale. Puoi riordinare tutto (trascinamento), ingrandire le pagine per controllarle (lente: rotellina per lo zoom, trascinamento per spostarsi, frecce per cambiare pagina) e scaricare un unico PDF.
+
+`muko.exe progetto.muko.json` apre un progetto; [sila](https://github.com/leolmi/sila) lo usa per inviare le scansioni.
 
 ```
 npm install

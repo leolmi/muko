@@ -1,6 +1,7 @@
 import { detectCorners, fullCorners, OUTSIDE,warpSize, warpPerspective, applySteps, defaultSteps, newStep, paperTone, STEPS } from './imaging.js';
 import * as PDFLib from './lib/pdf-lib.esm.min.js';
-import { compareVersions, latestRelease, updateBlocker, installUpdate, finishUpdate, loadSettings, saveSetting } from './updater.js';
+import { compareVersions, latestRelease, updateBlocker, installUpdate, finishUpdate, exePath, loadSettings, saveSetting } from './updater.js';
+import { openViewer } from './viewer.js';
 import { TEXT_EXT, PAGE, embedFonts, parseDoc, layoutDoc, imageSources, imagePath, decodeDataUrl, imageType, drawPdf, drawCanvas } from './textdoc.js';
 
 const MAX_SRC = 3000;   // lato massimo dell'immagine sorgente tenuta in memoria
@@ -147,11 +148,16 @@ function renderPdfThumb(page) {
   page.thumb = c.toDataURL('image/jpeg', 0.8);
 }
 
+/** Una pagina di una voce di testo disegnata con l'altezza data. */
+function textCanvas(page, ops, height) {
+  const k = height / PAGE.h;
+  const c = makeCanvas(Math.round(PAGE.w * k), height);
+  drawCanvas(c.getContext('2d'), ops, k, new Map([...page.images].map(([src, im]) => [src, im.bmp])));
+  return c;
+}
+
 function renderTextThumb(page) {
-  const k = THUMB / PAGE.h;
-  const c = makeCanvas(Math.round(PAGE.w * k), THUMB);
-  drawCanvas(c.getContext('2d'), page.layout[0], k, new Map([...page.images].map(([src, im]) => [src, im.bmp])));
-  page.thumb = c.toDataURL('image/jpeg', 0.85);
+  page.thumb = textCanvas(page, page.layout[0], THUMB).toDataURL('image/jpeg', 0.85);
 }
 
 async function addImage(item) {
@@ -291,6 +297,7 @@ function renderList() {
       <div class="bar">
         <span class="n" title=""></span>
         ${p.kind !== 'text' ? btn('left', 'Ruota a sinistra', 'rotate_left') + btn('right', 'Ruota a destra', 'rotate_right') : ''}
+        ${btn('zoom', 'Ingrandisci', 'zoom_in')}
         ${p.kind === 'image' ? btn('edit', 'Modifica', 'edit') : ''}
         ${btn('del', 'Elimina', 'delete')}
       </div>`;
@@ -300,10 +307,11 @@ function renderList() {
       : p.kind === 'text' ? `${p.name} (${p.layout.length} ${p.layout.length === 1 ? 'pagina' : 'pagine'})` : p.name;
     n.textContent = `${i + 1}. ${label}`;
     n.title = label;
-    if (p.kind === 'image') li.querySelector('.thumb').onclick = () => openEditor(p);
+    li.querySelector('.thumb').onclick = () => (p.kind === 'image' ? openEditor(p) : zoomPage(p));
     li.querySelector('.bar').onclick = (e) => {
       const a = e.target.closest('button')?.dataset.a;
       if (a === 'edit') openEditor(p);
+      if (a === 'zoom') zoomPage(p);
       if (a === 'del') { pages.splice(pages.indexOf(p), 1); renderList(); }
       if (a === 'left' || a === 'right') {
         p.rotation += a === 'left' ? -1 : 1;
@@ -336,6 +344,24 @@ function renderList() {
   });
   $('empty').hidden = pages.length > 0;
   $('download').disabled = pages.length === 0;
+}
+
+/** Ingrandisce una voce; le frecce scorrono tutte le pagine del PDF finale, con la posizione che avranno. */
+function zoomPage(page) {
+  const views = pages.flatMap((p) => (p.kind === 'text' ? p.layout.map((ops) => ({ p, ops })) : [{ p }]));
+  openViewer(views.map(({ p, ops }, i) => ({
+    label: `Pagina ${i + 1} di ${views.length} · ${p.name}`,
+    load: () => (p.kind === 'image' ? p.out : p.kind === 'text' ? textCanvas(p, ops, MAX_OUT) : singlePagePdf(p)),
+  })), views.findIndex((v) => v.p === page));
+}
+
+/** PDF con la sola pagina della voce, già ruotata. */
+async function singlePagePdf(p) {
+  const out = await PDFLib.PDFDocument.create();
+  const [copy] = await out.copyPages(pdfSources.get(p.src).doc, [p.index]);
+  copy.setRotation(PDFLib.degrees((copy.getRotation().angle + 90 * quarter(p.rotation)) % 360));
+  out.addPage(copy);
+  return new Blob([await out.save()], { type: 'application/pdf' });
 }
 
 function clearTargets() {
@@ -537,6 +563,10 @@ $('ed-auto').onclick = () => setCorners(autoCorners(ed.page.src));
 $('ed-full').onclick = () => setCorners(fullCorners(ed.page.src.width, ed.page.src.height));
 $('ed-rot-l').onclick = () => { ed.state.rotation--; updatePreview(); };
 $('ed-rot-r').onclick = () => { ed.state.rotation++; updatePreview(); };
+$('ed-preview').onclick = () => openViewer([{
+  label: ed.page.name,
+  load: () => finish(warpPage(ed.page, ed.state.corners, ed.page.src, MAX_OUT), ed.state),
+}]);
 $('ed-cancel').onclick = () => $('editor').close();
 $('ed-ok').onclick = async () => {
   Object.assign(ed.page, ed.state);
@@ -925,6 +955,20 @@ async function startUpdate(release) {
   }
 }
 
+/** Progetto passato come argomento (sila lo usa per inviare le scansioni). draft = nuovo, da salvare altrove. */
+async function openArgument() {
+  await neuReady;
+  const path = NL_ARGS.slice(1).find((a) => a.toLowerCase().endsWith(`.${PROJECT_EXT}`));
+  if (!path) return;
+  try {
+    const text = await Neutralino.filesystem.readFile(path);
+    await loadProject(text);
+    if (!JSON.parse(text).draft) projectPath = path;
+  } catch (err) {
+    alert(`Errore nell'apertura: ${err.message || err}`);
+  }
+}
+
 async function initUpdates() {
   await neuReady;
   const settings = await loadSettings();
@@ -944,9 +988,13 @@ async function initUpdates() {
       console.warn('Progetto non riaperto dopo l\'aggiornamento', err);
     }
   }
+  if (NL_RESMODE === 'embedded' && settings.exe !== (await exePath())) await saveSetting('exe', await exePath());
   if (updated) Neutralino.os.showMessageBox('Aggiornamenti', `muko aggiornato alla versione ${updated.to}.`, 'OK', 'INFO');
   if (settings.checkUpdates !== false) setTimeout(() => checkForUpdates(false), UPDATE_STARTUP_DELAY);
 }
 
 renderList();
-if (isNeu) initUpdates();
+if (isNeu) {
+  openArgument();
+  initUpdates();
+}

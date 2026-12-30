@@ -1,6 +1,6 @@
 {
   "name": "muko",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Crea un unico PDF da più fonti (PDF, immagini, testo e Markdown)",
   "type": "module",
   "bin": {

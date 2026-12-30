@@ -60,7 +60,7 @@
           <button id="ed-reset" class="btn icon-btn grow0" title="Sequenza predefinita"><span class="icon" style="--icon: url(icons/restart_alt.svg)"></span></button>
         </div>
         <h2>Anteprima</h2>
-        <canvas id="ed-preview"></canvas>
+        <canvas id="ed-preview" title="Ingrandisci"></canvas>
         <span class="spacer"></span>
         <label class="check"><input id="ed-all" type="checkbox" /> Applica la sequenza a tutte le pagine</label>
         <div class="row">
@@ -68,6 +68,21 @@
           <button id="ed-ok" class="btn icon-btn primary" title="Applica"><span class="icon" style="--icon: url(icons/check.svg)"></span></button>
         </div>
       </aside>
+    </div>
+  </dialog>
+
+  <dialog id="viewer">
+    <div class="vw-body">
+      <div class="vw-bar">
+        <button id="vw-prev" class="btn icon-btn" title="Pagina precedente (←)"><span class="icon" style="--icon: url(icons/chevron_left.svg)"></span></button>
+        <button id="vw-next" class="btn icon-btn" title="Pagina successiva (→)"><span class="icon" style="--icon: url(icons/chevron_right.svg)"></span></button>
+        <span id="vw-label"></span>
+        <button id="vw-out" class="btn icon-btn" title="Riduci (−)"><span class="icon" style="--icon: url(icons/zoom_out.svg)"></span></button>
+        <button id="vw-zoom" class="btn" title="Adatta alla finestra (0)"></button>
+        <button id="vw-in" class="btn icon-btn" title="Ingrandisci (+)"><span class="icon" style="--icon: url(icons/zoom_in.svg)"></span></button>
+        <button id="vw-close" class="btn icon-btn" title="Chiudi (Esc)"><span class="icon" style="--icon: url(icons/close.svg)"></span></button>
+      </div>
+      <div id="vw-stage"></div>
     </div>
   </dialog>
 
